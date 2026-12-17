@@ -704,9 +704,24 @@ export default function App() {
                         <p>
                           {
                             requirement.evidence ||
-                            "No supporting evidence found."
+                            (requirement.verdict === "unverified"
+                              ? "Not verifiable from a resume."
+                              : "No supporting evidence found.")
                           }
                         </p>
+
+                        {requirement.reason && (
+                          <p
+                            style={{
+                              marginTop: 8,
+                              fontSize: 14,
+                              fontStyle: "italic",
+                              color: "#5b6070",
+                            }}
+                          >
+                            {requirement.reason}
+                          </p>
+                        )}
 
                         {requirement.supporting_evidence &&
                           requirement.supporting_evidence.length > 1 && (

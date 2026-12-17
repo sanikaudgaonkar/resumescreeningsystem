@@ -53,7 +53,8 @@ export default function ProfileSummary({ extractedInfo, sentiment }) {
         </div>
 
         {/* SENTIMENT / TONE */}
-        {sentiment && (
+        {/* Hidden until sentiment analysis is implemented (backend returns a 0 placeholder) */}
+        {sentiment && sentiment.professionalism_score > 0 && (
           <div className="profile-card">
             <span className="label">RESUME TONE</span>
             <strong className="stat-number capitalize">

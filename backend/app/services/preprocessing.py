@@ -14,8 +14,10 @@ _nlp = spacy.load("en_core_web_sm")
 
 
 def clean_text(raw_text: str) -> str:
-    text = re.sub(r"[\u2022\u25cf\u2023\u2043]", " ", raw_text)  # bullet glyphs
-    text = re.sub(r"[^\x00-\x7F\n]+", " ", text)                  # non-ASCII junk, KEEP \n
+    # Bullet glyphs become a newline + "\u2022 " marker. chunking.py relies on
+    # this marker to split bullets and attach the nearest heading as context.
+    text = re.sub(r"[\u2022\u25cf\u2023\u2043\u25aa\u25e6\u2219\u00b7]", "\n\u2022 ", raw_text)
+    text = re.sub(r"[^\x00-\x7F\n\u2022]+", " ", text)           # non-ASCII junk, KEEP \n and the marker
     text = re.sub(r"[ \t]+", " ", text)                           # collapse spaces/tabs only
     text = re.sub(r"\n{3,}", "\n\n", text)                        # collapse excessive blank lines
     text = "\n".join(line.strip() for line in text.split("\n"))   # trim each line

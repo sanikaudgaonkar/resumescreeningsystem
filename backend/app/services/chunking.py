@@ -32,13 +32,31 @@ def classify_urgency(requirement_text: str) -> str:
     return "MEDIUM"
 
 
+HEADING_MAX_WORDS = 4
+LABEL_PATTERN = re.compile(r"^[A-Z][A-Za-z &/]{1,30}:\s")
+
+
+def _is_heading(line: str) -> bool:
+    return line.isupper() and len(line.split()) <= HEADING_MAX_WORDS
+
+
 def merge_wrapped_lines(text: str) -> list[str]:
+    """Re-joins lines that were wrapped mid-sentence by the PDF, but never
+    merges across bullets, ALL-CAPS section headings or "Label: value" lines."""
     normalized = BULLET_CHARS_PATTERN.sub("\n\u2022 ", text)
     raw_lines = [l.strip() for l in normalized.split("\n") if l.strip()]
 
     merged = []
     for line in raw_lines:
-        if merged and not SENTENCE_END_PATTERN.search(merged[-1]) and not line.startswith("\u2022"):
+        can_merge = (
+            merged
+            and not SENTENCE_END_PATTERN.search(merged[-1])
+            and not line.startswith("\u2022")
+            and not _is_heading(line)
+            and not _is_heading(merged[-1])
+            and not LABEL_PATTERN.match(line)
+        )
+        if can_merge:
             merged[-1] = f"{merged[-1]} {line}".strip()
         else:
             merged.append(line)

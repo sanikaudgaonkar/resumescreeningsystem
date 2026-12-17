@@ -69,6 +69,10 @@ class RequirementMatch(BaseModel):
 
     weight: Optional[float] = None
 
+    verdict: Optional[str] = None   # "strong" | "partial" | "none"
+
+    reason: Optional[str] = None    # one-line LLM explanation
+
 
 # ============================================================
 # MATCH SCORE

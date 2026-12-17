@@ -5,6 +5,8 @@ load_dotenv()
 
 class Settings:
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    GEMINI_TIMEOUT: float = float(os.getenv("GEMINI_TIMEOUT", "45"))  # seconds per Gemini call
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./resume_screening.db")
     CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR", "./chroma_data")
     UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "./uploads")

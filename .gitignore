@@ -17,3 +17,9 @@ backend/resume_screening.db
 
 frontend/node_modules/
 frontend/dist/
+backend/venv312/
+venv*/
+
+backend/env/
+env/
+__pycache__/

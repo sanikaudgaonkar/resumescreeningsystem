@@ -25,7 +25,7 @@ genai.configure(
 )
 
 _model = genai.GenerativeModel(
-    "gemini-3.6-flash"
+    settings.GEMINI_MODEL
 )
 
 

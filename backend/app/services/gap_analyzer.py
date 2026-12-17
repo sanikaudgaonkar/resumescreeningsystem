@@ -14,7 +14,7 @@ TIER_ORDER = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
 def analyze_gaps(requirement_matches: list[dict]) -> dict:
     tiered = []
     for r in requirement_matches:
-        urgency = classify_urgency(r["requirement"])
+        urgency = r.get("category") or classify_urgency(r["requirement"])
         status = "matched" if r["evidence"] else "missing"
         tiered.append({
             "requirement": r["requirement"],

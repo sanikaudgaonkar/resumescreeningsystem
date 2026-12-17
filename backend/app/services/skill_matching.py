@@ -24,8 +24,8 @@ import re
 # WEIGHTS
 # ============================================================
 
-SEMANTIC_WEIGHT = 0.60
-SKILL_WEIGHT = 0.25
+SEMANTIC_WEIGHT = 0.70
+SKILL_WEIGHT = 0.15
 EXPERIENCE_WEIGHT = 0.15
 
 
@@ -867,3 +867,22 @@ def compute_match_score(
         "requirement_matches":
             requirement_matches,
     }
+
+
+# ============================================================
+# DISPLAY HELPER: remove near-duplicate skill names
+# ============================================================
+
+def dedupe_skills(skills: list[str] | None) -> list[str]:
+    """For display only: "node" + "node.js" or "tailwind" + "tailwind css"
+    become one entry (the longer name is kept)."""
+    best: dict[str, str] = {}
+    order: list[str] = []
+    for skill in skills or []:
+        key = re.sub(r"(\.js|\s+js|\s+css|\s+framework)$", "", skill.lower().strip())
+        if key not in best:
+            best[key] = skill
+            order.append(key)
+        elif len(skill) > len(best[key]):
+            best[key] = skill
+    return [best[k] for k in order]
